@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal & Sudurpashchim Tourism Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <a href="#home" class="logo" id="nav-logo">नेपाल पर्यटन गाइड</a>
+        <nav class="nav-links">
+            <a href="#home" id="nav-home">गृहपृष्ठ</a>
+            <a href="#popular" id="nav-popular">प्रसिद्ध स्थल</a>
+            <a href="#district-places" id="nav-district">जिल्लाअनुसार ठाउँ</a>
+            <a href="#hotels" id="nav-hotels">होटल र होमस्टे</a>
+            <a href="#guide" id="nav-guide">यात्रा गाइड</a>
+            <a href="#map" id="nav-map">नक्सा</a>
+            <a href="#gallery" id="nav-gallery">ग्यालरी</a>
+            <a href="#contact" id="nav-contact">सम्पर्क</a>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">Switch to English</button>
+        </nav>
+    </div>
+</header>
+
+<!-- १. Home Page -->
+<section id="home" class="hero">
+    <h1 id="hero-title">प्रकृति र संस्कृतिको अनुपम संगम — नेपाल र सुदूरपश्चिम</h1>
+    <p id="hero-desc">सगरमाथा र पोखरादेखि सुदूरपश्चिमका लुकेका रत्नहरू खप्तड, शुक्लाफाँटा, अपि हिमाल, बडिमालिका, रामारोशन र गर्भा दरबारसम्मको सम्पूर्ण यात्रा जानकारी।</p>
+    <a href="#district-places" class="btn-primary" id="hero-btn">गन्तव्यहरू अन्वेषण गर्नुहोस्</a>
+</section>
+
+<!-- २. Popular Places -->
+<section id="popular" class="container">
+    <h2 class="section-title" id="sec-popular">प्रसिद्ध पर्यटकीय स्थलहरू (Popular Places)</h2>
+    <p class="section-sub" id="sub-popular">नेपालका विश्वप्रसिद्ध गन्तव्यहरू सँगै सुदूरपश्चिमका प्रमुख आकर्षणहरू</p>
+    <div class="grid" id="popular-grid"></div>
+</section>
+
+<!-- ३. District-wise Places -->
+<section id="district-places" class="container" style="background:#eef2ff; border-radius:12px;">
+    <h2 class="section-title" id="sec-district">जिल्लाअनुसार घुम्ने ठाउँ (District-wise Places)</h2>
+    <p class="section-sub" id="sub-district">जिल्ला छान्नुहोस् र त्यहाँका प्रमुख पर्यटकीय स्थल र धनगढीबाट जाने बाटो हेर्नुहोस्</p>
+
+    <div class="filter-bar">
+        <label for="districtSelect"><strong id="lbl-district">जिल्ला छान्नुहोस्:</strong></label>
+        <select id="districtSelect" onchange="renderAll()"></select>
+    </div>
+
+    <div class="grid" id="district-grid"></div>
+</section>
+
+<!-- ४. Hotel & Restaurant (पहाड, हिमाल र तराई सबै क्षेत्रका स्थानीय होटल/होमस्टे) -->
+<section id="hotels" class="container">
+    <h2 class="section-title" id="sec-hotels">स्थानीय होटल, लज तथा होमस्टे (पहाड र तराई)</h2>
+    <p class="section-sub" id="sub-hotels">खप्तड, अपि, बझाङ, बाजुरा, चुरे र तराईका गन्तव्य नजिकै बास बस्ने र स्थानीय खाना पाइने स्थानहरू</p>
+    <div class="grid" id="hotels-grid"></div>
+</section>
+
+<!-- ५. Travel Guide & Budget Calculator -->
+<section id="guide" class="container">
+    <h2 class="section-title" id="sec-guide">यात्रा गाइड तथा स्मार्ट बजेट क्याल्कुलेटर</h2>
+    <div class="guide-box">
+        <h3 id="guide-tips-title">यात्रा गर्नुअघि ध्यान दिनुपर्ने मुख्य कुराहरू:</h3>
+        <ul id="guide-tips-list" style="margin-left:20px; margin-top:10px; color:#334155;"></ul>
+
+        <hr style="margin:20px 0; border:0; border-top:1px solid #e2e8f0;">
+        <h3 style="color:#15803d;" id="calc-title">यात्रा खर्च अनुमान (Budget Calculator)</h3>
+        <div class="calc-grid">
+            <div>
+                <label id="lbl-calc-place">गन्तव्य छान्नुहोस्:</label>
+                <select id="calcPlace"></select>
+            </div>
+            <div>
+                <label id="lbl-calc-days">कति दिन? (Days):</label>
+                <input type="number" id="calcDays" value="3" min="1">
+            </div>
+            <div>
+                <label id="lbl-calc-people">कति जना? (People):</label>
+                <input type="number" id="calcPeople" value="2" min="1">
+            </div>
+            <div>
+                <button onclick="calculateBudget()" id="btn-calc">खर्च हिसाब गर्नुहोस्</button>
+            </div>
+        </div>
+        <div id="budgetResult" class="result-box"></div>
+    </div>
+</section>
+
+<!-- ६. Map -->
+<section id="map" class="container">
+    <h2 class="section-title" id="sec-map">सुदूरपश्चिम तथा नेपाल पर्यटन नक्सा (Map)</h2>
+    <p class="section-sub" id="sub-map">धनगढी, खप्तड, शुक्लाफाँटा र सुदूरपश्चिम क्षेत्रको भौगोलिक अवस्थिति</p>
+   <!-- ६. Map -->
+<section id="map" class="container">
+    <h2 class="section-title" id="sec-map">सुदूरपश्चिम तथा नेपाल पर्यटन नक्सा (Map)</h2>
+    <p class="section-sub" id="sub-map">धनगढी, खप्तड, शुक्लाफाँटा र सुदूरपश्चिम क्षेत्रको भौगोलिक अवस्थिति</p>
+    <iframe src="https://openstreetmap.org"></iframe>
+</section>
+
+</section>
+
+<!-- ७. Photo Gallery -->
+<section id="gallery" class="container">
+    <h2 class="section-title" id="sec-gallery">फोटो ग्यालरी (Photo Gallery)</h2>
+    <p class="section-sub" id="sub-gallery">सुदूरपश्चिम र नेपालका मनमोहक दृश्यहरू</p>
+    <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- ८. Contact Us -->
+<section id="contact" class="container">
+    <h2 class="section-title" id="sec-contact">सम्पर्क विवरण (Contact Us)</h2>
+    <div class="two-col">
+        <div class="guide-box" id="contact-info-box"></div>
+        <div class="guide-box">
+            <h3 id="form-title">सन्देश पठाउनुहोस्</h3>
+            <form onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <label id="lbl-name">पूरा नाम:</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label id="lbl-phone">इमेल वा फोन:</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label id="lbl-msg">सन्देश / जिज्ञासा:</label>
+                    <textarea rows="3" required></textarea>
+                </div>
+                <button type="submit" style="width:100%;" id="btn-send">सन्देश पठाउनुहोस्</button>
+            </form>
+            <div id="contactSuccess" class="result-box"></div>
+        </div>
+    </div>
+</section>
+<!-- ३. District-wise Places भित्रको filter-bar लाई यसले बदल -->
+<div class="filter-bar">
+    <div class="search-box">
+        <input type="text" id="searchInput" onkeyup="renderAll()" placeholder="ठाउँको नाम सर्च गर्नुहोस् (जस्तै: खप्तड, गर्भा, Api)...">
+    </div>
+    <div>
+        <label for="districtSelect"><strong id="lbl-district">जिल्ला छान्नुहोस्:</strong></label>
+        <select id="districtSelect" onchange="renderAll()"></select>
+    </div>
+</div>
+
+<!-- पूरा विवरण देखाउने पपअप (Detail Modal) -->
+<div id="placeModal" class="modal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <img id="m-img" class="modal-img" src="" alt="">
+        <div class="modal-body" id="m-body"></div>
+    </div>
+</div>
+
+<footer id="footer-text">
+    © २०२६ नेपाल तथा सुदूरपश्चिम पर्यटन गाइड | HTML, CSS & JavaScript प्रोजेक्ट
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; scroll-behavior: smooth; }
+body { background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
+
+/* नेभिगेसन बार */
+header { background: #0f172a; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.navbar { max-width: 1200px; margin: auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.logo { color: #facc15; font-size: 22px; font-weight: bold; text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.nav-links a { color: #f1f5f9; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 5px; transition: 0.2s; }
+.nav-links a:hover { background: #0284c7; }
+
+/* १. होम ब्यानर */
+.hero { background: linear-gradient(rgba(15,23,42,0.72), rgba(15,23,42,0.72)), url('https://unsplash.com') center/cover; color: white; text-align: center; padding: 80px 20px; }
+.hero h1 { font-size: 36px; margin-bottom: 12px; color: #facc15; }
+.hero p { max-width: 750px; margin: 0 auto 20px; font-size: 17px; color: #e2e8f0; }
+.btn-primary { display: inline-block; background: #0284c7; color: white; padding: 11px 22px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+.btn-primary:hover { background: #0369a1; }
+
+.container { max-width: 1150px; margin: 0 auto; padding: 45px 20px; }
+.section-title { font-size: 26px; color: #0f172a; margin-bottom: 8px; border-left: 5px solid #0284c7; padding-left: 12px; }
+.section-sub { color: #64748b; margin-bottom: 25px; font-size: 15px; }
+
+/* कार्ड ग्रिड (Popular & District Places) */
+.filter-bar { margin-bottom: 25px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+select, input, textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+.card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: 0.2s; display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-4px); }
+.card img { width: 100%; height: 185px; object-fit: cover; }
+.card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+.tag { background: #e0f2fe; color: #0369a1; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; align-self: flex-start; margin-bottom: 8px; }
+.tag-sp { background: #fef08a; color: #854d0e; }
+.card h3 { font-size: 19px; color: #0f172a; margin-bottom: 6px; }
+.card p { font-size: 14px; color: #475569; margin-bottom: 10px; flex: 1; }
+.route-info { font-size: 13px; background: #f1f5f9; padding: 8px; border-radius: 6px; color: #334155; }
+
+/* ४. होटल र रेस्टुरेन्ट */
+.hotel-card { background: white; padding: 18px; border-radius: 10px; border-top: 4px solid #16a34a; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+.hotel-card h4 { color: #15803d; margin-bottom: 5px; font-size: 18px; }
+
+/* ५. ट्राभल गाइड र बजेट क्याल्कुलेटर */
+.guide-box { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.07); margin-bottom: 25px; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; align-items: end; margin-top: 15px; }
+button { background: #16a34a; color: white; border: none; padding: 11px 18px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+button:hover { background: #15803d; }
+.result-box { margin-top: 15px; padding: 12px; background: #dcfce7; color: #166534; border-radius: 6px; font-weight: bold; display: none; }
+
+/* ७. फोटो ग्यालरी */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.gallery-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+.gallery-grid img:hover { opacity: 0.85; transform: scale(1.02); }
+
+/* ६. म्याप र ८. सम्पर्क */
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+iframe { width: 100%; height: 280px; border: 0; border-radius: 8px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+.form-group input, .form-group textarea { width: 100%; }
+
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 20px; font-size: 14px; }
+/* भाषा परिवर्तन बटन (Language Switcher) */
+.lang-btn {
+    background-color: #facc15;
+    color: #0f172a;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 10px;
+}
+.lang-btn:hover { background-color: #eab308; }
+/* सर्च बार र विवरण बटन */
+.search-box { flex: 1; min-width: 240px; }
+.search-box input { width: 100%; padding: 10px 14px; border: 2px solid #0284c7; border-radius: 6px; font-size: 15px; }
+.btn-detail { margin-top: 12px; width: 100%; background: #0284c7; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-detail:hover { background: #0369a1; }
+
+/* पूरा विवरण खुल्ने पपअप (Detail Modal) */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); overflow-y: auto; padding: 20px; }
+.modal-content { background: white; max-width: 750px; margin: 30px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+.close-btn { position: absolute; top: 12px; right: 15px; background: #ef4444; color: white; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; font-weight: bold; cursor: pointer; }
+.modal-img { width: 100%; height: 280px; object-fit: cover; }
+.modal-body { padding: 25px; }
+.modal-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; background: #f1f5f9; padding: 14px; border-radius: 8px; margin: 15px 0; font-size: 14px; }
+.modal-section { margin-top: 14px; }
+.modal-section h4 { color: #0284c7; margin-bottom: 5px; }
+/* जिल्ला छान्दा खुल्ने पूरा जानकारी बक्स (District Full Guide Panel) */
+.district-guide-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border-top: 5px solid #0284c7;
+}
+.dg-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 18px; }
+.dg-header h3 { color: #0284c7; font-size: 22px; }
+.dg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.dg-card { background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #16a34a; }
+.dg-card h4 { color: #0f172a; margin-bottom: 8px; font-size: 16px; }
+.dg-card ul { margin-left: 18px; font-size: 14px; color: #334155; }
+.dg-card ul li { margin-bottom: 6px; }
